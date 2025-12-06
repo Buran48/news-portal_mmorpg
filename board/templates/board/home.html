@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+    <div style="text-align: center; margin: 20px;">
+        {% if user.is_authenticated %}
+            <h3>привет, {{ user.username }}</h3>
+            <p>
+                <button onclick="window.location.href='{% url 'my_responses' %}'" style="font-size: 18px; padding: 5px 10px; margin: 5px;">
+                    мои коменты
+                </button>
+                <button onclick="window.location.href='{% url 'create_ad' %}'" style="font-size: 18px; padding: 5px 10px; margin: 5px;">
+                    создать объявление
+                </button>
+                {% if user.is_superuser %}
+                <button onclick="window.location.href='{% url 'newsletter' %}'" style="font-size: 18px; padding: 5px 10px; margin: 5px;">
+                    рассылка
+                </button>
+                {% endif %}
+                <button onclick="window.location.href='{% url 'logout' %}'" style="font-size: 18px; padding: 5px 10px; margin: 5px;">
+                    выйти
+                </button>
+            </p>
+        {% else %}
+            <button onclick="window.location.href='{% url 'send_code' %}'"
+                    style="font-size: 20px; padding: 10px 20px;">
+                войти / зарегистрироваться
+            </button>
+        {% endif %}
+    </div>
+
+    <h1>объявления mmorpg</h1>
+
+    <h2>категории:</h2>
+    <ul>
+    {% for cat in cats %}
+        <li>{{ cat.name }}</li>
+    {% endfor %}
+    </ul>
+
+    <h2>объявления:</h2>
+    {% for ad in ads %}
+        <h3>{{ ad.title }}</h3>
+        <p>автор: {{ ad.author.username }}</p>
+        <p>категория: {{ ad.category.name }}</p>
+        <p>дата: {{ ad.created_at }}</p>
+        <div>{{ ad.content|safe }}</div>
+
+        <p><a href="{% url 'create_response' ad.id %}">оставить комент</a></p>
+
+        {% if user.is_authenticated and user == ad.author %}
+        <p><a href="{% url 'edit_ad' ad.id %}">редактировать</a></p>
+        {% endif %}
+
+    {% empty %}
+        <p>нет объявлений</p>
+    {% endfor %}
+
+
+    <div style="text-align: center; margin: 20px;">
+        {% if ads.has_previous %}
+            <button onclick="window.location.href='?page={{ ads.previous_page_number }}'" style="margin: 5px;">
+                назад
+            </button>
+        {% endif %}
+
+        <span style="margin: 10px;">
+            страница {{ ads.number }} из {{ ads.paginator.num_pages }}
+        </span>
+
+        {% if ads.has_next %}
+            <button onclick="window.location.href='?page={{ ads.next_page_number }}'" style="margin: 5px;">
+                вперед
+            </button>
+        {% endif %}
+    </div>
+</body>
+</html>

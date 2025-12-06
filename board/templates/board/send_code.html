@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>регистрация / вход</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <p>имя пользователя: <input type="text" name="username" required></p>
+        <p>пароль: <input type="password" name="password" required></p>
+        <p>email (для регистрации): <input type="email" name="email"></p>
+        <button type="submit">войти / зарегистрироваться</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>отправить рассылку</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <p>тема: {{ form.subject }}</p>
+        <p>сообщение: {{ form.message }}</p>
+        <button type="submit">отправить всем</button>
+    </form>
+
+    <p><a href="{% url 'home' %}">на главную</a></p>
+</body>
+</html>

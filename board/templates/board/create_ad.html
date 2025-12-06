@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {{ form.media }}
+</head>
+<body>
+    <h1>создать объявление</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <p>заголовок: {{ form.title }}</p>
+        <p>категория: {{ form.category }}</p>
+        <p>содержание: {{ form.content }}</p>
+        <button type="submit">создать</button>
+    </form>
+
+    <p><a href="{% url 'home' %}">на главную</a></p>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>оставить комент</h1>
+    <h2>на объявление: {{ ad.title }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <p>ваш комент: {{ form.text }}</p>
+        <button type="submit">отправить</button>
+    </form>
+
+    <p><a href="{% url 'home' %}">на главную</a></p>
+</body>
+</html>

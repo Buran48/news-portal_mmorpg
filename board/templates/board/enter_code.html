@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>введите код</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <p>код отправлен на email</p>
+
+    <form method="post" action="{% url 'enter_code' %}">
+        {% csrf_token %}
+        <input type="hidden" name="user_id" value="{{ user.id }}">
+        <p>код: <input type="text" name="code" required></p>
+        <button type="submit">войти</button>
+    </form>
+</body>
+</html>
